@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orgodle</title>  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Orgodle</h1>
+      <p>Use four reaction cards to turn the starting molecule into the target.</p>
+    </header>
+
+    <section aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">Reaction board</h2>
+        <span id="puzzle-number"></span>
+      </div>
+      <p>Drag a card into a step, or select a card and then select a step.</p>
+
+      <div class="board-scroll" tabindex="0" aria-label="Scrollable reaction board">
+        <div class="board">
+          <div class="endpoint">
+            <span>Start</span>
+            <div id="start-structure"></div>
+            <strong id="start-name"></strong>
+          </div>
+
+          <div id="slots" class="slots"></div>
+
+          <div class="endpoint">
+            <span>Target</span>
+            <div id="target-structure"></div>
+            <strong id="target-name"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="Guess feedback">
+        <span class="green">✓ Correct and locked</span>
+        <span class="yellow">↔ Correct card, wrong step</span>
+        <span class="gray">× Returns to the bank</span>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="bank-title">
+      <h2 id="bank-title">Reagent bank</h2>
+      <div id="bank" class="bank"></div>
+
+      <div class="actions">
+        <button id="submit" class="primary" type="button">Submit guess</button>
+        <button id="hint" type="button">Get a hint</button>
+        <button id="return-card" type="button">Return selected card</button>
+        <button id="reset" type="button">Start over</button>
+        <button id="next" type="button">Next puzzle</button>
+      </div>
+      <p id="hint-text" role="status" hidden></p>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">Guess history</h2>
+      <ol id="history"></ol>
+    </section>
+
+    <section id="review" hidden>
+      <h2 id="review-title" tabindex="-1">Solution pathway</h2>
+      <ol id="steps"></ol>
+      <details id="check">
+        <summary>Check your understanding</summary>
+        <p id="question"></p>
+        <details>
+          <summary>Show answer</summary>
+          <p id="answer"></p>
+        </details>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
